@@ -48,6 +48,58 @@ The Map class is the basic constructor for a map. It accepts two arguments: an H
 
 The constructed Map object has the following methods:
 
-The Map object has the following properties:
+| Method Name | Arguments | Returns | Description |
+| ----------- | --------- | ----------- |
+| setMapType | valid map type object | Set the map type to the given type. |
+| setViewport | viewport object | Set the viewport. Properties of a viewport object include center (LatLng) and zoom (Number). |
+| getZoom | N/A | Number | Returns the current zoom level. |
+| zoomIn/zoomOut | N/A | N/A | Zooms in or out one level. |
+| getMapType | N/A | map type object | Returns the current map type. |
+| getCanvas | N/A | canvas element | Returns the HTML canvas element. |
+| getContext | N/A | drawing context | Returns the canvas' drawing context, either 2d or webgl. |
+
+Although a Map object has numerous properties, most of them are not public. That is, when using the minimized version, they may or may not be exposed. The developer should therefore not rely on their availability.
 
 The Map object supports the following event listeners:
+
+| Event Name | Description |
+| ---------- | ----------- |
+| click | Fires when a mouse click event fires on the map. |
+| map_loaded | Fires when map environment is initialized and the map is open for business. NOTE: This may fire before all of the map tiles have loaded. |
+| map_type_changed | Fires when the map type changes. |
+| viewport_changed | Fires when the map viewport changes (e.g., zoom, center). |
+| map_render | Fires whenever the map is redrawn on the canvas. |
+| overlay_added | Fires after an overlay (e.g., marker) is added to the map. |
+| overlay_removed | Fires after an overlay (e.g., marker) is removed from the map. |
+| drag_start | Fires when a mouse or touch drag begins. |
+| drag_end | Fires when a mouse drag ends. |
+| mousemove | Fire every time the mouse moves over the map. |
+| drag | Fires as the mouse or touch drags. |
+| resize | Fires whenever the map is resized. |
+| touch_start | Fires when a touch event begins. |
+| touch_end | Fires when a touch event ends. |
+
+### 3.2 MapType
+
+### 3.3 Point
+
+### 3.4 LatLng
+
+### 3.5 Overlay
+
+### 3.6 Marker
+
+### 3.7 InfoWindow
+
+### 3.8 Line
+
+### 3.9 Polygon
+
+### 3.10 events
+
+## 4. Utility Methods
+
+### 4.1 addDOMListener
+
+### 4.2 removeDOMListener
+
