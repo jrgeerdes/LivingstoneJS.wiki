@@ -49,7 +49,7 @@ The Map class is the basic constructor for a map. It accepts two arguments: an H
 The constructed Map object has the following methods:
 
 | Method Name | Arguments | Returns | Description |
-| ----------- | --------- | ----------- |
+| ----------- | --------- | ------- | ----------- |
 | setMapType | valid map type object | Set the map type to the given type. |
 | setViewport | viewport object | Set the viewport. Properties of a viewport object include center (LatLng) and zoom (Number). |
 | getZoom | N/A | Number | Returns the current zoom level. |
