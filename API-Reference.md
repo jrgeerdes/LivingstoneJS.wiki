@@ -1,10 +1,10 @@
 # API Reference
 
-## 1. Introduction
+## 1 Introduction
 
 OSM_WebGL is a JavaScript library designed to display OpenStreetMap.org data in a web browser with a programmatic interface reminiscent of - but simpler than - the Google Maps API. It differs from other JavaScript-OSM mashups (e.g., Leaflet) in that it draws the map in a single HTML5 canvas element. Ultimately, our goal is to render the maps utilizing WebGL so as to leverage hardware acceleration on the client.
 
-## 2. Getting Started
+## 2 Getting Started
 
 To utilize OSM_WebGL on your site, first obtain the source files and host them on your server. Then include the files on your page(s) like so:
 
@@ -17,7 +17,7 @@ Alternatively, you may choose to host the human-friendly version of the JavaScri
 
 Once you've included the library and CSS, the following classes and methods are available to you. All public classes and methods are in the window._osm namespace.
 
-## 3. Classes
+## 3 Classes
 
 ### 3.1 Map
 
@@ -79,27 +79,409 @@ The Map object supports the following event listeners:
 | touch_start | Fires when a touch event begins. |
 | touch_end | Fires when a touch event ends. |
 
-### 3.2 MapType
+### 3.2 RasterMapType
+
+RasterMapType is a base class used for the construction of custom map types based on rasterized (i.e., pixel-based) map tiles. It is NOT a constructor in the traditional sense. Rather, to build a custom map type, use the window._osm.extendClass utility method to build a new class based on the base, as below:
+
+Example Code:
+
+```javascript
+function MyMapType(map, options){
+    this.map = map;
+    this.options = opt_options || {
+        'max_zoom' : 19,
+        'min_zoom' : 0
+    };
+}
+window._osm.extendClass(MyMapType, window._osm.RasterMapType);
+```
+
+By utilizing the RasterMapType base class, your map type will automatically inherit the following public methods:
+
+| Method Name | Arguments | Returns | Description |
+| ----------- | --------- | ------- | ----------- |
+| fromLatLngToPoint | LatLng | Point | When passed a LatLng object, fromLatLngToPoint will convert it to a Point at the current zoom level. |
+| fromPointToLatLng | Point | LatLng | When passed a Point object at the current zoom level, fromPointToLatLng will convert it to a LatLng. |
+| resolveTileUrl | x (Number), y (Number), zoom (Number) | N/A | resolveTileUrl receives the x and y coordinates of the desired tile, along with the current zoom level, and generates the url for the tile image. |
+
+Your custom map type may override any of these. It MUST override resolveTileUrl if you intend to utilize tiles other than the standard street map. fromLatLngToPoint and fromPointToLatLng must be overridden if your map type utilizes a projection other than the standard Web Mercator.
+
+Take special note of the options object in the example code above. The RasterMapType will recognize the following properties of this object:
+
+| Option Name | Possible Value(s) | Description |
+| ----------- | ----------------- | ----------- |
+| max_zoom/min_zoom | Number | Sets the maximum or minimum zoom level for the map type. |
+| tileHeight | Number | Sets the height in pixels of map tiles. DEFAULT: 256 |
+| tileWidth | Number | Sets the width in pixels of map tiles. DEFAULT: 256 |
+
+In addition to the inherited methods, the following rasterized map types are made available as static properties of the RasterMapType.
+
+| Map Type | Description |
+| -------- | ----------- |
+| STREET_MAP | OpenStreetMap.org street map |
 
 ### 3.3 Point
 
+Example Code:
+
+``` javascript
+var point = new window._osm.Point(123, 456);
+```
+
+Point represents a location in pixel-based coordinates. On the map, these coordinates originate in the upper-left corner of the global map.
+
 ### 3.4 LatLng
+
+Example Code:
+
+```javascript
+var latlng = new window._osm.LatLng(45, -90);
+```
+
+LatLng represents a location using latitude and longitude. The constructor accepts two arguments (in the order they're expected):
+
+| Argument | Type | Description |
+| -------- | ---- | ----------- |
+| lat | Number | (required) Latitudinal coordinate in decimal format. NOTE: Southern latitudes will be represented by negative numbers. |
+| lng | Number | (required) Longitudinal coordinate in decimal format. NOTE: Western latitudes will be represented by negative numbers. |
+
+Similarly, the LatLng object will have two properties:
+
+| Property Name | Description |
+| ------------- | ----------- |
+| lat | Latitudinal coordinate in decimal format. |
+| lng | Longitudinal coordinate in decimal format. |
 
 ### 3.5 Overlay
 
+Overlay is a base class used for the construction of just about anything that needs to be overlaid on top of the map. It is NOT a constructor in the traditional sense. Rather, to build a custom overlay, use the window._osm.extendClass utility method to build a new class based on the base, as below:
+
+```javascript
+function MyCustomOverlay(opt_options){
+    this['setOptions'](opt_options);
+    this.listeners = {
+        'click' : [],
+        'mouseover' : [],
+        'mouseout' : []
+    };
+window._osm.extendClass(MyCustomOverlay, window._osm.Overlay);
+```
+
+By utilizing the Overlay base class, your custom overlay will automatically inherit the following public method:
+
+| Method Name | Arguments | Returns | Description |
+| ----------- | --------- | ------- | ----------- |
+| setOptions | opt_options (Object) | N/A | Set the overlay's options. The method will iterate through the properties of the supplied opt_options object and set its options accordingly. |
+
+You may choose to override the setOptions method. In either case, your custom overlays will need to include the following methods:
+
+| Method Name | Arguments | Returns | Description |
+| ----------- | --------- | ------- | ----------- |
+| draw | position (Point) | N/A | (required) draw is a public method which determines where and how to draw the overlay on the map. Assuming that the overlay has a position property (either a single LatLng or an array of LatLng objects), draw will receive the position argument, which will be a Point object providing the pixel coordinates of that position (or the first LatLng in an array). |
+| check_for_mousover | MouseEvent | Boolean | (optional) Determines whether the mouse pointer is presently over an overlay. The MouseEvent received as an argument has two properties: e (the DOM mouse event) and latlng (the current LatLng of the mouse pointer). |
+
+When defining a custom overlay, you may also enable event listeners corresponding to any of the events recognized by the Map class. To do this, simply define a listeners object for the overlay, as in the example code above. As the example code indicates, each listener you wish to enable must be represented by an array. This allows for each listener to trigger multiple methods.
+
 ### 3.6 Marker
+
+Example Code:
+
+```javascript
+var marker = new window._osm.Marker({
+    'map' : map,
+    'position' : new LatLng(45, -90)
+});
+```
+
+Marker is a built-in overlay used to indicate locations on the map. The constructor accepts a single options argument which may have the following properties:
+
+| Option Name | Possible Value(s) | Description |
+| ----------- | ----------------- | ----------- |
+| map | Map | (required) Indicates the map on which the marker shall be placed. |
+| position | LatLng | (required) Sets the position of the marker on the map. |
+| icon | String/Function | (optional) Sets the icon which will be utilized for this marker. If set to a string, icon will be interpreted as the URL for an image. If set to a function, icon will be called during the marker's draw cycle. In this case, the provided method will be executed in the marker's context (i.e., you will be able to utilize "this" to refer to the marker and so access any of the marker's properties and methods) and passed a Point representing the position of the marker on the map. If the icon option is not provided, the default icon will be used. |
+| shape | Array | (optional) In the event of a custom icon, the developer may desire to define a custom shape to determine whether the mouse is over the icon. This shape may be provided in the form of an array of Point objects, each identifying a vertex of the icon shape relative to the marker's position. I.e., points north and west of the marker's position are represented with negative numbers. |
+| label | String | (optional) Defines a label to be used on the default marker flag. |
+| label_font | String | (optional) Defines the font to be used for the label on the default marker flag. EXAMPLE: '14px Arial' |
+| color | String | (optional) With the default marker, defines the color of the flag. May be a hex code or RGB value. |
+| flag_stroke_color | String | (optional) With the default marker, defines the color of the stroke outlining the flag. May be a hex code or RGB value. |
+
+In addition to these options, if you define a custom icon, you may include support for your own options.
+
+Markers expose the same basic methods and properties as the base Overlay class.
 
 ### 3.7 InfoWindow
 
+Example Code:
+
+```javascript
+var infowindow = new window._osm.InfoWindow({
+   'overlay' : marker,
+   'content' : infowindow_content
+});
+```
+
+InfoWindow is essentially a callout box designed to provide extended information. The constructor accepts a single options argument which supports the following properties:
+
+| Option Name | Possible Value(s) | Description |
+| ----------- | ----------------- | ----------- |
+| map | Map | (optional) Sets the map on which the InfoWindow is to be displayed. |
+| content | HTML Node | (optional) If provided, this HTML node will be added to the the InfoWindow to display content. |
+| position | LatLng | (optional) This sets the position of the InfoWindow on the map. |
+| overlay | Overlay | (optional) Sets an overlay to which the InfoWindow will be bound. The position of the overlay will thus determine the map and position of the InfoWindow, and clicks on the overlay will trigger the InfoWindow to open. |
+
+It should be noted that, if the overlay option is provided, map and position will be ignored as both properties will be determined by the overlay to which the InfoWindow is attached.
+
+In addition to the typical Overlay methods, InfoWindow exposes the following public methods:
+
+| Method Name | Argument(s) | Returns | Description |
+| ----------- | ----------- | ------- | ----------- |
+| open | opt_options (Object) | N/A | Triggers the InfoWindow to appear on the map. opt_options will be passed to the .setOptions() method. |
+| close | N/A | N/A | Triggers the InfoWindow to disappear from the map. |
+| isOpen | N/A | Boolean | Returns true if the InfoWindow is open. |
+
+The InfoWindow also exposes the following public properties:
+| Property Name | Description |
+| ------------- | ----------- |
+| container | The HTML node containing the InfoWindow. Use DOM methods to access descendants. |
+
+InfoWindow is a special type of overlay in that it is not drawn on the map canvas. Rather, it is comprised of HTML elements superimposed over the canvas at the appropriate coordinates. As such, you can use CSS to determine the appearance of the InfoWindow. The following HTML classes are used to to identify the basic elements of the InfoWindow:
+
+| Class Name | Description |
+| ---------- | ----------- |
+| osm_webgl-infowindow | The entire InfoWindow object, including the base, content, controls, etc. |
+| osm_webgl-infowindow-base | The stem of the InfoWindow object. |
+| osm_webgl-infowindow-content | The main portion of the InfoWindow, in which all content will be placed. |
+| osm_webgl-infowindow-controls | The InfoWindow's control bar, in which the close button is located. |
+| osm_webgl-infowindow-close | The InfoWindow's close button. |
+
+Because the InfoWindow is comprised of HTML elements, any DOM event is available to it. Use DOM methods to attach 
+
 ### 3.8 Line
 
+Example Code:
+
+```javascript
+var line = new window._osm.Line({
+    'map' : map,
+    'position' : [
+        new LatLng(44, -89),
+        new LatLng(46, -89),
+        new LatLng(46, -91),
+        new LatLng(44, -91)
+    ],
+    'stroke_color' : '#00FF00'
+});
+```
+
+As its name suggests, Line is a line to be drawn on the map. The constructor accepts a single options argument which supports the following properties:
+
+| Option Name | Possible Value(s) | Description |
+| ----------- | ----------------- | ----------- |
+| map | Map | (required) Sets the map on which the Line will be drawn. |
+| position | Array | (required) An array of LatLng objects representing the vertices of the line. NOTE: If the first and last elements in this array are equal, the Line will be considered closed. |
+| stroke_width | Number | (optional) The width, in pixels, of the Line's stroke. DEFAULT: 4 |
+| stroke_color | String | (optional) The color to be used when drawing the stroke. Acceptable values include hexadecimal codes or RGB values. DEFAULT: RGB(0, 200, 200) |
+| stroke_opacity | Number | (optional) The opacity of the line. Acceptable values are 0 - 1. DEFAULT: 1 |
+
+In addition to the methods exposed by the Overlay base class, the Line class will expose these additional methods:
+
+| Method Name | Argument(s) | Return Values | Description |
+| ----------- | ----------- | ------------- | ----------- |
+| extend | LatLng | N/A | Use this to add points to the end of the line, thus extending it. |
+| isClosed | N/A | Boolean | Returns true if the start point of the line is equivalent to the end point. |
+| contains | LatLng or Point | Boolean | Returns true if the given LatLng or Point is located within the stroke of the line. |
+
+Lines support the following event listeners:
+
+| Event Name | Description |
+| ---------- | ----------- |
+| click | Fires when the user clicks on the line. |
+| mouseover | Fires when the user moves the mouse over the line. |
+| mouseout | Fires when the user moves the mouse out of the line. |
+
+
 ### 3.9 Polygon
+```javascript
+var line = new window._osm.Line({
+    'map' : map,
+    'position' : [
+        new LatLng(44, -89),
+        new LatLng(46, -89),
+        new LatLng(46, -91),
+        new LatLng(44, -91)
+    ],
+    'stroke_color' : '#00FF00'
+});
+```
 
-### 3.10 events
+Polygon is an extension of the Line class which can be used to draw filled polygons on the map. The constructor accepts a single options object as an argument. In addition to the properties supported by the Line constructor, the Polygon constructor supports the following options:
 
-## 4. Utility Methods
+| Option Name | Possible Value(s) | Description |
+| ----------- | ----------------- | ----------- |
+| fill_color | String | (optional) Sets the color with which the polygon will be filled. Acceptable values include hex color code or RGB value. DEFAULT: RGB(150, 200, 150) |
+| fill_opacity | Number | (optional) Sets the opacity of the polygon fill. Acceptable values are 0 - 1. DEFAULT: 1 |
 
-### 4.1 addDOMListener
+The Polygon class implements all of the methods of the Line class, with one notable difference in functionality:
 
-### 4.2 removeDOMListener
+| Method Name | Argument(s) | Return Values | Description |
+| ----------- | ----------- | ------------- | ----------- |
+| contains | LatLng or Point | Boolean | In the Polygon class, contains returns true if the given LatLng or Point is contained within the bounds of the polygon or within the stroke of the surrounding line. |
 
+### 3.10 LatLngBounds
+
+```javascript
+var bounds = new window._osm.LatLngBounds(
+    new window._osm.LatLng(44, -89),
+    new window._osm.LatLng(46, 91)
+);
+```
+
+LatLngBounds defines a geographic area of the map defined by southwest-most and northeast-most points. The constructor accepts an arbitrary number of LatLng objects, each of which will be passed in turn to the .extend() method.
+
+An object of the LatLngBounds class exposes the following public methods:
+
+| Method Name | Argument(s) | Return Values | Description |
+| ----------- | ----------- | ------------- | ----------- |
+| extend | LatLng | N/A | Use the extend method to expand the LatLngBounds object to include the provided LatLng point. |
+| contains | LatLng | Boolean | Returns true if the given LatLng object is within the bounds. |
+
+In addition to these methods, LatLngBounds objects have the following properties:
+
+| Property Name | Description |
+| ------------- | ----------- |
+| sw | LatLng designating the southwest corner of the LatLngBounds. I.e., the lat and lng values of this LatLng will correspond to the minimum lat and lng values of the bounds. |
+| ne | LatLng designating the northeast corner of the LatLngBounds. I.e., the lat and lng values of this LatLng will correspond to the maximum lat and lng values of the bounds. |
+
+## 4 Event Handling
+
+Events are key to user interaction. As such, many elements on the map support a variety of event listeners which can be leveraged to implement a wide variety of user interactions. To utilize event listeners, you can use the window._osm.events namespace, which includes a number of methods to add, remove, and manipulate event listeners on the map.
+
+PLEASE NOTE: As stated above, the InfoWindow class is an exception to this rule because it utilizes HTML elements. To assign event listeners to the InfoWindow, please use standard DOM methods and listeners.
+
+The events namespace offers three main methods for dealing with events.
+
+### 4.1 addEvent
+
+Example Code:
+
+```javascript
+var click_listener = window._osm.events.addEvent(
+    map,
+    'click',
+    function(){
+        alert('You clicked the map!');
+    }
+);
+```
+
+The addEvent method is used to bind an event listener to an object within the mapping environment. It requires three arguments:
+
+| Argument Name | Description |
+| ------------- | ----------- |
+| context (Object) | Reference to a Map or Overlay object to which the event will be bound. |
+| listener (String) | String representing the listener to respond to. E.g., 'click' |
+| method (Function) | Function that will be called when the event is fired. |
+
+The addEvent method returns a ListenerReference object which can be used later with the removeEvent method.
+
+### 4.2 removeEvent
+
+Example code:
+
+```javascript
+window._osm.events.removeEvent(click_listener);
+```
+
+The removeEvent method can be used to unbind an event listener from an object. It receives as its one argument a ListenerReference object as received from the addEvent method. It does not return anything.
+
+
+### 4.3 trigger
+
+Example Code:
+
+```javascript
+window._osm.events.trigger(map, 'click');
+```
+
+The trigger method is used to programmatically fire a map event. It requires two arguments:
+
+| Argument Name | Description |
+| ------------- | ----------- |
+| context (Object) | Reference to a Map or Overlay object on which to trigger the event. |
+| listener (String) | The listener to trigger (e.g., click). |
+
+trigger does not return anything.
+
+### 4.4 addDOMEvent
+
+Example Code:
+
+```javascript
+var dom_event_listener = window._osm.events.addDOMEvent(
+    'click',
+    function(){
+        alert('You clicked on the page!');
+    }
+);
+```
+
+The addDOMEvent method is utilized to bind a standard DOM event to an HTML node. It accepts the following arguments:
+
+| Argument Name | Description |
+| ------------- | ----------- |
+| listener (String) | (required) This string designates the type of listener to be added. Please note that it follows W3C standards; therefore, do not provide an "on" prefix. E.g., click. |
+| method (Function) | (required) This is a reference to the function which should be called when the event fires. |
+| target (HTML node) | (optional) The HTML element to which the listener is to be bound. DEFAULT: window |
+| use_capture (Boolean) | (optional) If true, all events of the specified listener will be dispatched to method before being dispatched to any EventTarget. For more information about this behavior, [see the EventTarget.addEventListener documentation on MDN.](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) DEFAULT: false |
+
+the addDOMEvent method returns a DOMListenerReference object which can later be used with the removeDOMListener method to remove the DOM listener.
+
+### 4.5 removeDOMEvent
+
+Example Code:
+
+```javascript
+window._osm.events.removeDOMEvent(dom_event_listener);
+```
+
+The removeDOMEvent method removes a DOM event listener. It accepts a single argument: the DOMListenerReference returned by the addDOMEvent method. It does not return anything.
+
+## 5 Utility Methods
+
+In addition to the basic map and events functionality, the API offers two utility methods that may be generally helpful.
+
+### 5.1 extendClass
+
+```javascript
+function child_class(){
+}
+window._osm.extendClass(child_class, parent_class);
+```
+
+extendClass is used to extend a pre-existing class. For instance, to create a custom Overlay type, you could use this method to inherit the basic functionality of the Overlay class. The method requires two arguments:
+
+| Argument name | Description |
+| ------------- | ----------- |
+| child_class (Function) | (required) This is a reference to the child class constructor. |
+| parent_class (Function) | (required) This is a reference to the parent class constructor. |
+
+### 5.2 createMethodClosure
+
+```javascript
+window._osm.createMethodClosure(context, method, args);
+```
+
+createMethodClosure creates a method closure which can preserve a snapshot of the current state of a variable. This is especially useful, for example, when dealing with loops. The method accepts three arguments:
+
+| Argument Name | Description |
+| ------------- | ----------- |
+| context (Object) | (required) The object in which context the method should be executed. (I.e., "this" in the method will apply to context.) |
+| method (Function) | (required) The function to be executed. |
+| args (Array) | (optional) An array of values which will be passed at runtime as arguments to the method. |
+
+It should be noted that elements of the args array will be passed to method in the order that they were received, and then any additional arguments supplied at execution will be appended to the array.
+
+createMethodClosure returns a method closure, which is essentially a function that encapsulates a "snapshot" of whatever arguments were passed to it.
+
+For more information about method closures and their various uses, [see the Closures documentation on MDN.](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures)
