@@ -159,6 +159,10 @@ Overlay is a base class used for the construction of just about anything that ne
 ```javascript
 function MyCustomOverlay(opt_options){
     this['setOptions'](opt_options);
+    this['bounds'] = new LatLngBounds(
+        new LatLng(44, -91),
+        new LatLng(46, -89)
+    );
     this.listeners = {
         'click' : [],
         'mouseover' : [],
