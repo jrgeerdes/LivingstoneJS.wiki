@@ -60,7 +60,7 @@ The Map class is the basic constructor for a map. It accepts two arguments: an H
 
 | Option Name | Possible Value(s) | Description |
 | ----------- | ----------------- | ----------- |
-| map_type | valid map type object | (required) Sets the map type. Default: window._osm.MapType.STREET_MAP |
+| map_type | valid map type object OR an array of valid map type objects | (required) Sets the map type. In the event that the map_type argument is an array, the various tile layers will be stacked in the order they appear in the array. Default: window._osm.MapType.STREET_MAP |
 | viewport | Viewport object | (required) Sets the initial center and zoom. Possible properties: center (LatLng) and zoom (Number) |
 | disable_webgl | Boolean | (optional) If set to true or 1, WebGL will not be used. |
 | canvas_x_resolution | Number | (optional) Set the horizontal resolution of the canvas element. If not provided, the map will default to screen resolution. |
