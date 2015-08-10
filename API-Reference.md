@@ -1,5 +1,28 @@
 # API Reference
 
+1. [Introduction](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#1-introduction)
+2. [Getting Started](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#2-getting-started)
+3. [Classes](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#3-classes)
+    1. [Map](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#31-map)
+    2. [RasterMapType](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#32-rastermaptype)
+    3. [Point](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#33-point)
+    4. [LatLng](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#34-latlng)
+    5. [Overlay](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#35-overlay)
+    6. [Marker](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#36-marker)
+    7. [InfoWindow](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#37-infowindow)
+    8. [Line](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#38-line)
+    9. [Polygon](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#39-polygon)
+    10. [LatLngBounds](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#310-latlngbounds)
+4. [Event Handling](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#4-event-handling)
+    1. [addEvent](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#41-addevent)
+    2. [removeEvent](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#42-removeevent)
+    3. [trigger](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#43-trigger)
+    4. [addDOMEvent](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#44-adddomevent)
+    5. [removeDOMEvent](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#45-removedomevent)
+5. [Utility Methods](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#5-utility-methods)
+    1. [extendClass](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#51-extendclass)
+    2. [createMethodClosure](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#52-createmethodclosure)
+
 ## 1 Introduction
 
 OSM_WebGL is a JavaScript library designed to display OpenStreetMap.org data in a web browser with a programmatic interface reminiscent of - but simpler than - the Google Maps API. It differs from other JavaScript-OSM mashups (e.g., Leaflet) in that it draws the map in a single HTML5 canvas element. Ultimately, our goal is to render the maps utilizing WebGL so as to leverage hardware acceleration on the client.
