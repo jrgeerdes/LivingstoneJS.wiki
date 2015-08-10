@@ -57,6 +57,7 @@ The constructed Map object has the following methods:
 | getMapType | N/A | map type object | Returns the current map type. |
 | getCanvas | N/A | canvas element | Returns the HTML canvas element. |
 | getContext | N/A | drawing context | Returns the canvas' drawing context, either 2d or webgl. |
+| getOffset | N/A | Point | Returns a point containing the map's x and y offset, which is important for drawing stuff on the canvas. |
 
 Although a Map object has numerous properties, most of them are not public. That is, when using the minimized version, they may or may not be exposed. The developer should therefore not rely on their availability.
 
@@ -128,7 +129,12 @@ Example Code:
 var point = new window._osm.Point(123, 456);
 ```
 
-Point represents a location in pixel-based coordinates. On the map, these coordinates originate in the upper-left corner of the global map.
+Point represents a location in pixel-based coordinates. On the map, these coordinates originate in the upper-left corner of the global map. A Point has two public properties:
+
+| Property Name | Description |
+| ------------- | ----------- |
+| x | X (horizontal) coordinate. |
+| y | Y (vertical) coordinate. |
 
 ### 3.4 LatLng
 
@@ -157,18 +163,53 @@ Similarly, the LatLng object will have two properties:
 Overlay is a base class used for the construction of just about anything that needs to be overlaid on top of the map. It is NOT a constructor in the traditional sense. Rather, to build a custom overlay, use the window._osm.extendClass utility method to build a new class based on the base, as below:
 
 ```javascript
-function MyCustomOverlay(opt_options){
-    this['setOptions'](opt_options);
-    this['bounds'] = new LatLngBounds(
-        new LatLng(44, -91),
-        new LatLng(46, -89)
-    );
+function MyCustomOverlay(bounds, opt_options){
+    this.bounds = bounds;
+    this.setOptions(opt_options);
     this.listeners = {
         'click' : [],
         'mouseover' : [],
         'mouseout' : []
     };
+}
 window._osm.extendClass(MyCustomOverlay, window._osm.Overlay);
+MyCustomOverlay.prototype['draw'] = function(position){
+    var context = this.options.map.getContext(),
+    center = map.getMapType()[0].fromLatLngToPoint(this.bounds.getCenter()),
+    sw = map.getMapType()[0].fromLatLngToPoint(this.bounds.sw),
+    radius = Math.abs(center.x - sw.x),
+    x = position.x - this.options.map.offsetLeft,
+    y = position.y - this.options.map.offsetTop;
+
+    context.save(); // save the current context so we don't mess it up
+    
+    context.lineWidth = 4;
+    context.strokeStyle = 'rgb(0, 200, 0)';
+    
+    context.beginPath();
+    context.arc(x, y, radius / 4, 0, 2 * Math.PI);
+    context.stroke();
+    
+    context.lineWidth = 2;
+    context.beginPath();
+    context.arc(x, y, radius / 2, 0, 2 * Math.PI);
+    context.stroke();
+    
+    context.lineWidth = 1;
+    context.beginPath();
+    context.arc(x, y, radius, 0, 2 * Math.PI);
+    context.stroke();
+    
+    context.restore(); // restore the original context so all is well in the world
+}
+
+var custom_overlay = new MyCustomOverlay(
+    new window._osm.LatLngBounds(
+        new window._osm.LatLng(31.6340891, -83.6641644),
+        new window._osm.LatLng(51.6340891, -103.6641644)
+    ), {
+        'map' : map
+});
 ```
 
 By utilizing the Overlay base class, your custom overlay will automatically inherit the following public method:
