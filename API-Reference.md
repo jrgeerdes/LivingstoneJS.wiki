@@ -143,6 +143,9 @@ In addition to the inherited methods, the following rasterized map types are mad
 | Map Type | Description |
 | -------- | ----------- |
 | STREET_MAP | OpenStreetMap.org street map |
+| TERRAIN | OpenStreetMap.org Hillshading shading |
+| WATERCOLOR | Stamen Watercolor artistic map |
+| SATELLITE | Satellite imagery from MapQuest |
 
 ### 3.3 Point
 
