@@ -354,6 +354,7 @@ As its name suggests, Line is a line to be drawn on the map. The constructor acc
 | stroke_width | Number | (optional) The width, in pixels, of the Line's stroke. DEFAULT: 4 |
 | stroke_color | String | (optional) The color to be used when drawing the stroke. Acceptable values include hexadecimal codes or RGB values. DEFAULT: RGB(0, 200, 200) |
 | stroke_opacity | Number | (optional) The opacity of the line. Acceptable values are 0 - 1. DEFAULT: 1 |
+| corner_style | String | (optional) How will the line's vertices be drawn? Acceptable values include miter, round, or bevel. |
 
 In addition to the methods exposed by the Overlay base class, the Line class will expose these additional methods:
 
