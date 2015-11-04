@@ -2,41 +2,41 @@
 
 1. [Introduction](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#1-introduction)
 2. [Getting Started](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#2-getting-started)
-3. [Classes](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#3-classes)
-    1. [Map](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#31-map)
-    2. [RasterMapType](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#32-rastermaptype)
-    3. [Point](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#33-point)
-    4. [LatLng](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#34-latlng)
-    5. [Overlay](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#35-overlay)
-    6. [Marker](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#36-marker)
-    7. [InfoWindow](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#37-infowindow)
-    8. [Line](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#38-line)
-    9. [Polygon](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#39-polygon)
-    10. [LatLngBounds](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#310-latlngbounds)
-4. [Event Handling](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#4-event-handling)
-    1. [addEvent](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#41-addevent)
-    2. [removeEvent](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#42-removeevent)
-    3. [trigger](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#43-trigger)
-    4. [addDOMEvent](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#44-adddomevent)
-    5. [removeDOMEvent](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#45-removedomevent)
-5. [Utility Methods](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#5-utility-methods)
-    1. [extendClass](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#51-extendclass)
-    2. [createMethodClosure](https://github.com/jrgeerdes/osm_webgl/wiki/API-Reference#52-createmethodclosure)
+3. [Classes](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#3-classes)
+    1. [Map](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#31-map)
+    2. [RasterMapType](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#32-rastermaptype)
+    3. [Point](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#33-point)
+    4. [LatLng](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#34-latlng)
+    5. [Overlay](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#35-overlay)
+    6. [Marker](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#36-marker)
+    7. [InfoWindow](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#37-infowindow)
+    8. [Line](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#38-line)
+    9. [Polygon](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#39-polygon)
+    10. [LatLngBounds](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#310-latlngbounds)
+4. [Event Handling](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#4-event-handling)
+    1. [addEvent](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#41-addevent)
+    2. [removeEvent](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#42-removeevent)
+    3. [trigger](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#43-trigger)
+    4. [addDOMEvent](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#44-adddomevent)
+    5. [removeDOMEvent](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#45-removedomevent)
+5. [Utility Methods](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#5-utility-methods)
+    1. [extendClass](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#51-extendclass)
+    2. [createMethodClosure](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#52-createmethodclosure)
 
 ## 1 Introduction
 
-OSM_WebGL is a JavaScript library designed to display OpenStreetMap.org data in a web browser with a programmatic interface reminiscent of - but simpler than - the Google Maps API. It differs from other JavaScript-OSM mashups (e.g., Leaflet) in that it draws the map in a single HTML5 canvas element. Ultimately, our goal is to render the maps utilizing WebGL so as to leverage hardware acceleration on the client.
+LivingstoneJS is a JavaScript library designed to display OpenStreetMap.org data in a web browser with a programmatic interface reminiscent of - but simpler than - the Google Maps API. It differs from other JavaScript-OSM mashups (e.g., Leaflet) in that it draws the map in a single HTML5 canvas element. Ultimately, our goal is to render the maps utilizing WebGL so as to leverage hardware acceleration on the client.
 
 ## 2 Getting Started
 
-To utilize OSM_WebGL on your site, first obtain the source files and host them on your server. Then include the files on your page(s) like so:
+To utilize LivingstoneJS on your site, first obtain the source files and host them on your server. Then include the files on your page(s) like so:
 
 ```html
-<link rel="stylesheet" href="/path/to/css/osm_webgl.css" />
-<script type="text/javascript" src="/path/to/js/osm_webgl.min.js"></script>
+<link rel="stylesheet" href="/path/to/css/LivingstoneJS.css" />
+<script type="text/javascript" src="/path/to/js/LivingstoneJS.min.js"></script>
 ```
 
-Alternatively, you may choose to host the human-friendly version of the JavaScript library, which is osm_webgl.js.
+Alternatively, you may choose to host the human-friendly version of the JavaScript library, which is LivingstoneJS.js.
 
 Once you've included the library and CSS, the following classes and methods are available to you. All public classes and methods are in the window._osm namespace.
 
@@ -114,7 +114,7 @@ Example Code:
 var map_type = new m['MapType']({
      'max_zoom' : 5,
      'name' : img['fn'],
-     'attribution' : 'Copyright Eastern Topographics. All rights reserved.'
+     'attribution' : 'Copyright 2015, MyDomain.com.'
 });
 map_type['resolveTileUrl'] = function (x, y, zoom){
      return 'http://mydomain.com/path/to/tile_library/' + x + '_' + y + '_' + z + '.png';
@@ -324,11 +324,11 @@ InfoWindow is a special type of overlay in that it is not drawn on the map canva
 
 | Class Name | Description |
 | ---------- | ----------- |
-| osm_webgl-infowindow | The entire InfoWindow object, including the base, content, controls, etc. |
-| osm_webgl-infowindow-base | The stem of the InfoWindow object. |
-| osm_webgl-infowindow-content | The main portion of the InfoWindow, in which all content will be placed. |
-| osm_webgl-infowindow-controls | The InfoWindow's control bar, in which the close button is located. |
-| osm_webgl-infowindow-close | The InfoWindow's close button. |
+| LivingstoneJS-infowindow | The entire InfoWindow object, including the base, content, controls, etc. |
+| LivingstoneJS-infowindow-base | The stem of the InfoWindow object. |
+| LivingstoneJS-infowindow-content | The main portion of the InfoWindow, in which all content will be placed. |
+| LivingstoneJS-infowindow-controls | The InfoWindow's control bar, in which the close button is located. |
+| LivingstoneJS-infowindow-close | The InfoWindow's close button. |
 
 Because the InfoWindow is comprised of HTML elements, any DOM event is available to it. Use DOM methods to attach 
 
