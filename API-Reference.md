@@ -73,7 +73,7 @@ The constructed Map object has the following methods:
 
 | Method Name | Arguments | Returns | Description |
 | ----------- | --------- | ------- | ----------- |
-| setMapType | valid map type object | Set the map type to the given type. |
+| setMapType | valid map type object/array of valid map type objects | Set the map type to the given type(s). |
 | setViewport | viewport object | Set the viewport. Properties of a viewport object include center (LatLng) and zoom (Number). |
 | getZoom | N/A | Number | Returns the current zoom level. |
 | zoomIn/zoomOut | N/A | N/A | Zooms in or out one level. |
@@ -102,22 +102,23 @@ The Map object supports the following event listeners:
 | resize | Fires whenever the map is resized. |
 | touch_start | Fires when a touch event begins. |
 | touch_end | Fires when a touch event ends. |
+| zoom_changed | Fires whenever the zoom level changes. |
 
 ### 3.2 RasterMapType
 
-RasterMapType is a base class used for the construction of custom map types based on rasterized (i.e., pixel-based) map tiles. It is NOT a constructor in the traditional sense. Rather, to build a custom map type, use the window._osm.extendClass utility method to build a new class based on the base, as below:
+RasterMapType is a constructor used to provide basic functionality for any rasterized (i.e., pixel-based) image map type.
 
 Example Code:
 
 ```javascript
-function MyMapType(map, options){
-    this.map = map;
-    this.options = opt_options || {
-        'max_zoom' : 19,
-        'min_zoom' : 0
-    };
-}
-window._osm.extendClass(MyMapType, window._osm.RasterMapType);
+var map_type = new m['MapType']({
+     'max_zoom' : 5,
+     'name' : img['fn'],
+     'attribution' : 'Copyright Eastern Topographics. All rights reserved.'
+});
+map_type['resolveTileUrl'] = function (x, y, zoom){
+     return 'http://mydomain.com/path/to/tile_library/' + x + '_' + y + '_' + z + '.png';
+};
 ```
 
 By utilizing the RasterMapType base class, your map type will automatically inherit the following public methods:
@@ -137,15 +138,18 @@ Take special note of the options object in the example code above. The RasterMap
 | max_zoom/min_zoom | Number | Sets the maximum or minimum zoom level for the map type. |
 | tileHeight | Number | Sets the height in pixels of map tiles. DEFAULT: 256 |
 | tileWidth | Number | Sets the width in pixels of map tiles. DEFAULT: 256 |
+| attribution | String/HTML Node | Sets the attribution blurb that will be displayed in the lower-right corner of the map. |
 
 In addition to the inherited methods, the following rasterized map types are made available as static properties of the RasterMapType.
 
 | Map Type | Description |
 | -------- | ----------- |
 | STREET_MAP | OpenStreetMap.org street map |
-| TERRAIN | OpenStreetMap.org Hillshading shading |
+| TERRAIN | OpenStreetMap.org Hillshading shading* |
 | WATERCOLOR | Stamen Watercolor artistic map |
 | SATELLITE | Satellite imagery from MapQuest |
+
+* Note that TERRAIN is designed to be a map overlay. I.e., it is really only the terrain shading. So if you want to use this, you'll probably want to use a base map under it such as STREET_MAP. To do this, simply pass an array with the desired tile sets to the map's .setMapType method or via the map constructor's map_type option.
 
 ### 3.3 Point
 
