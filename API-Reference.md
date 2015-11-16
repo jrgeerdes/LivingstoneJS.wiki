@@ -19,9 +19,12 @@
     3. [trigger](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#43-trigger)
     4. [addDOMEvent](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#44-adddomevent)
     5. [removeDOMEvent](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#45-removedomevent)
-5. [Utility Methods](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#5-utility-methods)
-    1. [extendClass](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#51-extendclass)
-    2. [createMethodClosure](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#52-createmethodclosure)
+5. [Geometric Utility Methods](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#5-geometric-utility-methods)
+    1. [getAngle](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#51-getangle)
+    2. [getBearing](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#52-getbearing)
+6. [General Utility Methods](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#6-general-utility-methods)
+    1. [extendClass](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#61-extendclass)
+    2. [createMethodClosure](https://github.com/jrgeerdes/LivingstoneJS/wiki/API-Reference#62-createmethodclosure)
 
 ## 1 Introduction
 
@@ -180,6 +183,13 @@ LatLng represents a location using latitude and longitude. The constructor accep
 | -------- | ---- | ----------- |
 | lat | Number | (required) Latitudinal coordinate in decimal format. NOTE: Southern latitudes will be represented by negative numbers. |
 | lng | Number | (required) Longitudinal coordinate in decimal format. NOTE: Western latitudes will be represented by negative numbers. |
+
+The LatLng object offers two methods which:
+
+| Method Name | Arguments | Returns | Description |
+| =========== | ========= | ======= | =========== |
+| equals | LatLng | Boolean | Returns true if the given LatLng object is has the same coordinates. |
+| distanceFrom | LatLng | Number | Returns the distance to the given LatLng object in meters. |
 
 Similarly, the LatLng object will have two properties:
 
@@ -404,6 +414,12 @@ The Polygon class implements all of the methods of the Line class, with one nota
 | ----------- | ----------- | ------------- | ----------- |
 | contains | LatLng or Point | Boolean | In the Polygon class, contains returns true if the given LatLng or Point is contained within the bounds of the polygon or within the stroke of the surrounding line. |
 
+In addition to this change, the Polygon class adds one method:
+
+| Method Name | Argument(s) | Return Values | Description |
+| ----------- | ----------- | ------------- | ----------- |
+| getArea | N/A | Number | Returns the area of the polygon in square meters.
+
 ### 3.10 LatLngBounds
 
 ```javascript
@@ -523,11 +539,42 @@ window._osm.events.removeDOMEvent(dom_event_listener);
 
 The removeDOMEvent method removes a DOM event listener. It accepts a single argument: the DOMListenerReference returned by the addDOMEvent method. It does not return anything.
 
-## 5 Utility Methods
+## 5 Geometric Utility Methods
+
+To assist with some basic map-related tasks, the API offers some basic geometric utilities in the window._osm.geometry namespace.
+
+### 5.1 getAngle
+
+```javascript
+window._osm.geometry.getAngle(latlng1, latlng2, latlng3);
+```
+
+Calculates and returns the angle (in degrees) formed by two line segments intersecting originating at latlng1 and latlng3, respectively, and intersecting at latlng2. The method requires three arguments:
+
+| Argument Name | Description |
+| ------------- | ----------- |
+| latlng1 (LatLng) | The originating point of segment 1. |
+| latlng2 (LatLng) | The point at which both segments intersect. |
+| latlng3 (LatLng) | The originating point of segment 2. |
+
+### 5.2 getBearing
+
+```javascript
+window._osm.geometry.getBearing(latlng1, latlng2);
+```
+
+Calculates and returns the bearing (in degrees) from latlng1 to latlng2. The method requires two arguments:
+
+| Argument Name | Description |
+| ------------- | ----------- |
+| latlng1 (LatLng) | Originating point. |
+| latlng2 (LatLng) | Destination point. |
+
+## 6 General Utility Methods
 
 In addition to the basic map and events functionality, the API offers two utility methods that may be generally helpful.
 
-### 5.1 extendClass
+### 6.1 extendClass
 
 ```javascript
 function child_class(){
@@ -542,13 +589,13 @@ extendClass is used to extend a pre-existing class. For instance, to create a cu
 | child_class (Function) | (required) This is a reference to the child class constructor. |
 | parent_class (Function) | (required) This is a reference to the parent class constructor. |
 
-### 5.2 createMethodClosure
+### 6.2 createMethodClosure
 
 ```javascript
 window._osm.createMethodClosure(context, method, args);
 ```
 
-createMethodClosure creates a method closure which can preserve a snapshot of the current state of a variable. This is especially useful, for example, when dealing with loops. The method accepts three arguments:
+createMethodClosure creates and returns a method closure which can preserve a snapshot of the current state of a variable. This is especially useful, for example, when dealing with loops. The method accepts three arguments:
 
 | Argument Name | Description |
 | ------------- | ----------- |
