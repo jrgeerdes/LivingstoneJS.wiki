@@ -131,6 +131,7 @@ By utilizing the RasterMapType base class, your map type will automatically inhe
 | fromLatLngToPoint | LatLng | Point | When passed a LatLng object, fromLatLngToPoint will convert it to a Point at the current zoom level. |
 | fromPointToLatLng | Point | LatLng | When passed a Point object at the current zoom level, fromPointToLatLng will convert it to a LatLng. |
 | resolveTileUrl | x (Number), y (Number), zoom (Number) | N/A | resolveTileUrl receives the x and y coordinates of the desired tile, along with the current zoom level, and generates the url for the tile image. |
+| setOptions | object | N/A | setOptions allows for the re-setting of options on the fly. For instance, if you wanted to change the min_zoom of the map type, you can pass a new min_zoom value to setOptions. setOptions will recognize any of the options you can pass to the constructor, which are detailed below. |
 
 Your custom map type may override any of these. It MUST override resolveTileUrl if you intend to utilize tiles other than the standard street map. fromLatLngToPoint and fromPointToLatLng must be overridden if your map type utilizes a projection other than the standard Web Mercator.
 
