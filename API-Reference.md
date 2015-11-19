@@ -402,10 +402,11 @@ var line = new window._osm.Line({
 });
 ```
 
-Polygon is an extension of the Line class which can be used to draw filled polygons on the map. The constructor accepts a single options object as an argument. In addition to the properties supported by the Line constructor, the Polygon constructor supports the following options:
+Polygon is an extension of the Line class which can be used to draw filled polygons on the map. The constructor accepts a single options object as an argument. Although the Polygon constructor supports the same basic options as the Line constructor, there are some notable differences and additions:
 
 | Option Name | Possible Value(s) | Description |
 | ----------- | ----------------- | ----------- |
+| position | Array | The position option may be an array of LatLng objects representing the perimeter of the polygon. Alternatively, it can be an array of arrays of LatLng objects. In this case, the first nested array will be interpreted as the perimeter of the polygon, and all subsequent nested arrays will be interpreted as exclusion zones (i.e., holes within the polygon). |
 | fill_color | String | (optional) Sets the color with which the polygon will be filled. Acceptable values include hex color code or RGB value. DEFAULT: RGB(150, 200, 150) |
 | fill_opacity | Number | (optional) Sets the opacity of the polygon fill. Acceptable values are 0 - 1. DEFAULT: 1 |
 
@@ -419,7 +420,7 @@ In addition to this change, the Polygon class adds one method:
 
 | Method Name | Argument(s) | Return Values | Description |
 | ----------- | ----------- | ------------- | ----------- |
-| getArea | N/A | Number | Returns the area of the polygon in square meters.
+| getArea | N/A | Number | Returns the area of the polygon in square meters. |
 
 ### 3.10 LatLngBounds
 
