@@ -188,7 +188,7 @@ LatLng represents a location using latitude and longitude. The constructor accep
 The LatLng object offers two methods which:
 
 | Method Name | Arguments | Returns | Description |
-| =========== | ========= | ======= | =========== |
+| ----------- | --------- | ------- | ----------- |
 | equals | LatLng | Boolean | Returns true if the given LatLng object is has the same coordinates. |
 | distanceFrom | LatLng | Number | Returns the distance to the given LatLng object in meters. |
 
